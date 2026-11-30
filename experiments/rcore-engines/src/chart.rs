@@ -2,10 +2,17 @@ use crate::{BuiltinEngine, error, metadata, profile, rcore};
 use intersect_model::definitions::rcore_behavior::types::Scalar;
 use intersect_run::{
     RunError, Time, Trace,
-    state_machine::{self, Node, Transition},
+    state_machine::{self, Node, ScenarioLimits, Transition},
 };
 use serde::Deserialize;
 use std::collections::BTreeSet;
+
+// The bounds Run applied itself before scenario limits became the caller's:
+// one day on this host's millisecond clock and 1,000 events.
+const SCENARIO_LIMITS: ScenarioLimits = ScenarioLimits {
+    events: 1_000,
+    last_tick: 86_400_000,
+};
 
 pub use state_machine::{EventId, Scenario, State, StateId, TimedEvent};
 
@@ -92,7 +99,7 @@ impl Chart {
                 return Err(error("Deferred chart events need distinct ticks"));
             }
         }
-        self.chart.prepare_scenario(events)
+        self.chart.prepare_scenario(events, SCENARIO_LIMITS)
     }
 
     pub fn run(&self, program: &rcore::Program, scenario: &Scenario) -> Result<Trace, RunError> {
