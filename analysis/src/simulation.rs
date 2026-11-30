@@ -1,5 +1,5 @@
 //! One continuous volume with a constant rate and a one-shot rising threshold.
-use intersect_run::analysis::{AnalysisError, ErrorCode, Quantity, Source, Unit};
+use intersect_kerml_eval::scalar_analysis::{AnalysisError, ErrorCode, Quantity, Source, Unit};
 use intersect_run::{
     Budgets, EndReason, EventEffect, Input, Policy, Profile, RunError, Semantics, StepContext,
     Time, Trace, TraceMetadata, run_traced,

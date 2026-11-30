@@ -4,8 +4,8 @@ mod report;
 mod simulation;
 mod sysml;
 
+use intersect_kerml_eval::scalar_analysis::{AnalysisError, ErrorCode, Source};
 use intersect_model::definitions::pack::FileDigest;
-use intersect_run::analysis::{AnalysisError, ErrorCode, Source};
 use mapping::Objects;
 use report::{Case, Report};
 use std::{io::Write, path::Path, process::ExitCode};

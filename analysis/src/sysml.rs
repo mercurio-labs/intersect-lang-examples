@@ -13,9 +13,13 @@ use intersect_kerml::{
     native_pilot::NativePilotSession,
     sysml_host::{SysmlBindings, with_sysml_host},
 };
+use intersect_kerml_eval::scalar_analysis::{
+    AnalysisError, Comparison, Constraint, ErrorCode, Expression, Quantity, Source, Variable,
+    Variables, solve,
+};
 use intersect_kerml_eval::{
     EvalError, EvalMode, Evaluator, Model, ObjId,
-    analysis_case::{Operator, ScalarUnit, SolveBody, SolveCase, Term},
+    analysis_case::{Operator, SolveBody, SolveCase, Term},
 };
 use intersect_model::{
     core::frozen::SnapshotTrust,
@@ -23,10 +27,6 @@ use intersect_model::{
         conversion::InvocationContext,
         pack::{FileDigest, LanguagePack},
     },
-};
-use intersect_run::analysis::{
-    AnalysisError, Comparison, Constraint, ErrorCode, Expression, Quantity, Source, Unit, Variable,
-    Variables, solve,
 };
 use intersect_text::{Source as TextSource, grammar::RuntimeAdmissionLoadMode};
 use std::{collections::BTreeMap, path::Path};
@@ -194,14 +194,14 @@ fn solve_case(
         .parameters
         .into_iter()
         .map(|(name, parameter)| {
-            let unit = convert_unit(parameter.unit);
+            let unit = parameter.unit;
             let source = location(model, parameter.source);
             let value = parameter
                 .value
                 .map(|(value, unit_found)| {
                     Quantity {
                         value,
-                        unit: convert_unit(unit_found),
+                        unit: unit_found,
                     }
                     .in_unit(unit, source.as_ref())
                 })
@@ -421,7 +421,7 @@ fn embedded_solve(
             "embedded unknown must match the SysML return parameter",
         ));
     }
-    let mut variables = pack.mapping.variables(selection, &objects, &[unknown])?;
+    let mut variables = pack.mapping.variables(selection, &objects, &[&unknown])?;
     for (name, input) in inputs {
         let target = variables.get_mut(name).ok_or_else(|| {
             AnalysisError::new(
@@ -451,23 +451,11 @@ fn embedded_solve(
     })
 }
 
-fn convert_unit(unit: ScalarUnit) -> Unit {
-    match unit {
-        ScalarUnit::Scalar => Unit::Scalar,
-        ScalarUnit::Litre => Unit::Litre,
-        ScalarUnit::Second => Unit::Second,
-        ScalarUnit::LitresPerSecond => Unit::LitresPerSecond,
-    }
-}
-
 fn expression(term: Term) -> Expression {
     match term {
         Term::Parameter(name) => Expression::Variable { name },
         Term::Literal(value, unit) => Expression::Literal {
-            quantity: Quantity {
-                value,
-                unit: convert_unit(unit),
-            },
+            quantity: Quantity { value, unit: unit },
         },
         Term::Binary {
             operator,
