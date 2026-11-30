@@ -1,9 +1,9 @@
+use intersect_kerml_eval::scalar_analysis::{
+    AnalysisError, Constraint, ErrorCode, Expression, Quantity, Source, Unit, Variable, Variables,
+};
 use intersect_model::{
     core::model::{Element, Model},
     definitions::schema::{Feature, Schema},
-};
-use intersect_run::analysis::{
-    AnalysisError, Constraint, ErrorCode, Expression, Quantity, Source, Unit, Variable, Variables,
 };
 use serde::Deserialize;
 use serde_json::Value;
