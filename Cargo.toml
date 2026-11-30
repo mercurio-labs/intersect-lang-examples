@@ -13,7 +13,7 @@ publish = false
 # All core crates use the same revision. See "Working with a local core" in README.md.
 intersect-model = { git = "https://github.com/mercurio-labs/intersect", rev = "084220f6012478ab35a54bb5397166a5f9150b0d" }
 intersect-xtext = { git = "https://github.com/mercurio-labs/intersect", rev = "084220f6012478ab35a54bb5397166a5f9150b0d" }
-intersect-run = { git = "https://github.com/mercurio-labs/intersect", rev = "084220f6012478ab35a54bb5397166a5f9150b0d" }
+intersect-run = { git = "https://github.com/mercurio-labs/intersect-model.git", rev = "a441e581d6e5ea757a2783f3634316ea8c6227dc" }
 examples-support = { path = "support" }
 examples-catalog = { path = "languages/catalog" }
 examples-petri = { path = "languages/petri" }

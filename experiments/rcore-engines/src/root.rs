@@ -1,8 +1,11 @@
 use crate::{error, rcore};
 use intersect_model::definitions::rcore_behavior::types::Scalar;
 use intersect_run::{RunError, numerics::bisect};
-use intersect_run_catalog::Engine;
 use serde::{Deserialize, Serialize};
+
+/// Root finding is timeless, so the shared catalog has no engine for it.
+/// This experiment owns the identifier it accepts.
+const ENGINE_ID: &str = "intersect.scalar-root@1";
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -24,7 +27,7 @@ pub struct Solution {
 pub fn run(uri: &str, source: &str) -> Result<Vec<Solution>, RunError> {
     let program = rcore::Program::new(uri, source, None)?;
     let engine: String = program.member("engine")?;
-    if Engine::select(&engine, &[Engine::ScalarRoot]).is_none() {
+    if engine != ENGINE_ID {
         return Err(error(format!("Root engine {engine} is unavailable")));
     }
     let problems: Vec<Problem> = program.member("problems")?;

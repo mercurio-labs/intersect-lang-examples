@@ -92,11 +92,17 @@ dependencies = [
 [[package]]
 name = "intersect-run"
 version = "0.1.0-alpha.2"
-source = "git+https://github.com/mercurio-labs/intersect-model.git?rev=c88df67e640ca6d31b9276c992cc759e541fb22d#c88df67e640ca6d31b9276c992cc759e541fb22d"
+source = "git+https://github.com/mercurio-labs/intersect-model.git?rev=a441e581d6e5ea757a2783f3634316ea8c6227dc#a441e581d6e5ea757a2783f3634316ea8c6227dc"
 dependencies = [
+ "intersect-run-catalog",
  "serde",
  "serde_json",
 ]
+
+[[package]]
+name = "intersect-run-catalog"
+version = "0.1.0-alpha.2"
+source = "git+https://github.com/mercurio-labs/intersect-model.git?rev=a441e581d6e5ea757a2783f3634316ea8c6227dc#a441e581d6e5ea757a2783f3634316ea8c6227dc"
 
 [[package]]
 name = "intersect-thermal-profile"

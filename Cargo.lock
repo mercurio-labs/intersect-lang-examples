@@ -162,12 +162,18 @@ dependencies = [
 
 [[package]]
 name = "intersect-run"
-version = "0.1.0"
-source = "git+https://github.com/mercurio-labs/intersect?rev=084220f6012478ab35a54bb5397166a5f9150b0d#084220f6012478ab35a54bb5397166a5f9150b0d"
+version = "0.1.0-alpha.2"
+source = "git+https://github.com/mercurio-labs/intersect-model.git?rev=a441e581d6e5ea757a2783f3634316ea8c6227dc#a441e581d6e5ea757a2783f3634316ea8c6227dc"
 dependencies = [
+ "intersect-run-catalog",
  "serde",
  "serde_json",
 ]
+
+[[package]]
+name = "intersect-run-catalog"
+version = "0.1.0-alpha.2"
+source = "git+https://github.com/mercurio-labs/intersect-model.git?rev=a441e581d6e5ea757a2783f3634316ea8c6227dc#a441e581d6e5ea757a2783f3634316ea8c6227dc"
 
 [[package]]
 name = "intersect-xtext"
