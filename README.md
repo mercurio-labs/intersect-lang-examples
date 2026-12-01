@@ -11,6 +11,7 @@ The gallery pairs live demos with their language definitions, sample models, and
 - Follow resolved references between two files. [Catalog explorer](https://mercurio-labs.github.io/intersect-lang-examples/examples/catalog/)
 - Step through timed commands and replay state transitions. [Stopwatch simulator](https://mercurio-labs.github.io/intersect-lang-examples/examples/stopwatch/)
 - Execute an editable hierarchical state machine and watch its active states. [State machine language and local simulator](languages/state-machine/README.md)
+- Read Modelica 3.7 source into a typed model, check it, and write it back from the command line. [Modelica toolkit](languages/modelica/README.md)
 
 The alpha.2 Toolkit builds from exact Model and Text source revisions. The
 downloadable Rust runner pins registry `0.1.0-alpha.2`. Its lock was checked

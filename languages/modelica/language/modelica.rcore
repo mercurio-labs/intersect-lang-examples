@@ -1,0 +1,480 @@
+rcore 1;
+package modelica version "3.7.0";
+metamodel "urn:intersect:modelica:3.7" prefix modelica {
+    abstract class SyntaxNode {
+        attr spanStart: Int64 [1,1];
+        attr spanEnd: Int64 [1,1];
+    }
+
+    // Stored definitions, declarations, and modifiers (Appendix A.2.1–A.2.5).
+    class StoredDefinition extends SyntaxNode {
+        ref within: WithinClause [0,1] containment;
+        ref classes: ClassDefinition [0,*] containment;
+    }
+    class WithinClause extends SyntaxNode {
+        ref name: Name [0,1] containment;
+    }
+    class Name extends SyntaxNode {
+        attr segments: String [1,*] nonunique;
+    }
+    class TypeSpecifier extends SyntaxNode {
+        ref name: Name [1,1] containment;
+        attr absolute: Bool [0,1];
+    }
+
+    abstract class Element extends SyntaxNode {}
+    abstract class DeclaredElement extends Element {
+        attr redeclarePrefix: Bool [0,1];
+        attr finalPrefix: Bool [0,1];
+        attr innerPrefix: Bool [0,1];
+        attr outerPrefix: Bool [0,1];
+        attr replaceablePrefix: Bool [0,1];
+        ref constraint: ConstrainingClause [0,1] containment;
+    }
+    class ClassDefinition extends DeclaredElement {
+        attr name: String [1,1];
+        attr restriction: String [1,1];
+        attr purity: String [0,1];
+        attr encapsulated: Bool [0,1];
+        attr partial: Bool [0,1];
+        attr operatorPrefix: Bool [0,1];
+        attr expandable: Bool [0,1];
+        ref specifier: ClassSpecifier [1,1] containment;
+    }
+    abstract class ClassSpecifier extends SyntaxNode {}
+    class LongClassSpecifier extends ClassSpecifier {
+        attr closingName: String [1,1];
+        ref descriptionString: DescriptionString [0,1] containment;
+        ref composition: Composition [1,1] containment;
+    }
+    class ExtendedClassSpecifier extends LongClassSpecifier {
+        ref modification: ClassModification [0,1] containment;
+    }
+    abstract class DescribedClassSpecifier extends ClassSpecifier {
+        ref description: Description [0,1] containment;
+    }
+    class ShortClassSpecifier extends DescribedClassSpecifier {
+        attr direction: String [0,1];
+        ref baseType: TypeSpecifier [1,1] containment;
+        ref dimensions: SubscriptList [0,1] containment;
+        ref modification: ClassModification [0,1] containment;
+    }
+    class EnumerationClassSpecifier extends DescribedClassSpecifier {
+        attr open: Bool [0,1];
+        ref literals: EnumerationLiteral [0,*] containment;
+    }
+    class EnumerationLiteral extends SyntaxNode {
+        attr name: String [1,1];
+        ref description: Description [0,1] containment;
+    }
+    class DerivativeClassSpecifier extends DescribedClassSpecifier {
+        ref functionType: TypeSpecifier [1,1] containment;
+        attr variables: String [1,*] nonunique;
+    }
+
+    class Composition extends SyntaxNode {
+        ref sections: CompositionSection [0,*] containment;
+        ref external: ExternalClause [0,1] containment;
+        ref annotation: AnnotationClause [0,1] containment;
+    }
+    abstract class CompositionSection extends SyntaxNode {}
+    class ElementSection extends CompositionSection {
+        attr visibility: String [0,1];
+        ref elements: Element [0,*] containment;
+    }
+    class EquationSection extends CompositionSection {
+        attr initial: Bool [0,1];
+        ref equations: Equation [0,*] containment;
+    }
+    class AlgorithmSection extends CompositionSection {
+        attr initial: Bool [0,1];
+        ref statements: Statement [0,*] containment;
+    }
+    class ExternalClause extends SyntaxNode {
+        attr language: String [0,1];
+        ref call: ExternalFunctionCall [0,1] containment;
+        ref annotation: AnnotationClause [0,1] containment;
+    }
+    class ExternalFunctionCall extends SyntaxNode {
+        attr function: String [1,1];
+        ref output: ComponentReference [0,1] containment;
+        ref arguments: Expression [0,*] containment;
+    }
+
+    class ImportClause extends Element {
+        ref path: Name [1,1] containment;
+        attr alias: String [0,1];
+        attr wildcard: Bool [0,1];
+        attr selectedNames: String [0,*] nonunique;
+        ref description: Description [0,1] containment;
+    }
+    class ExtendsClause extends Element {
+        ref baseType: TypeSpecifier [1,1] containment;
+        ref modification: ClassOrInheritanceModification [0,1] containment;
+        ref annotation: AnnotationClause [0,1] containment;
+    }
+    class ConstrainingClause extends SyntaxNode {
+        ref baseType: TypeSpecifier [1,1] containment;
+        ref modification: ClassModification [0,1] containment;
+        ref description: Description [0,1] containment;
+    }
+    class ComponentClause extends DeclaredElement {
+        ref typeSpecifier: TypeSpecifier [1,1] containment;
+        attr connectorPrefix: String [0,1];
+        attr variability: String [0,1];
+        attr direction: String [0,1];
+        ref dimensions: SubscriptList [0,1] containment;
+        ref components: ComponentDeclaration [1,*] containment;
+    }
+    class ComponentDeclaration extends SyntaxNode {
+        attr name: String [1,1];
+        ref dimensions: SubscriptList [0,1] containment;
+        ref modification: Modification [0,1] containment;
+        ref condition: Expression [0,1] containment;
+        ref description: Description [0,1] containment;
+    }
+
+    class Modification extends SyntaxNode {
+        ref classModification: ClassModification [0,1] containment;
+        ref value: ModificationValue [0,1] containment;
+    }
+    abstract class ModificationValue extends SyntaxNode {}
+    class ExpressionModificationValue extends ModificationValue {
+        ref expression: Expression [1,1] containment;
+    }
+    class BreakModificationValue extends ModificationValue {}
+    class ClassModification extends SyntaxNode {
+        ref arguments: Argument [0,*] containment;
+    }
+    class ClassOrInheritanceModification extends SyntaxNode {
+        ref arguments: ModificationArgument [0,*] containment;
+    }
+    abstract class ModificationArgument extends SyntaxNode {}
+    abstract class InheritanceModification extends ModificationArgument {}
+    class BreakElementModification extends InheritanceModification {
+        attr name: String [1,1];
+    }
+    class BreakConnectModification extends InheritanceModification {
+        ref connection: ConnectEquation [1,1] containment;
+    }
+    abstract class Argument extends ModificationArgument {
+        attr eachPrefix: Bool [0,1];
+        attr finalPrefix: Bool [0,1];
+    }
+    class ElementModification extends Argument {
+        ref name: Name [1,1] containment;
+        ref modification: Modification [0,1] containment;
+        ref descriptionString: DescriptionString [0,1] containment;
+    }
+    abstract class DeclarationArgument extends Argument {
+        ref declaration: DeclaredElement [1,1] containment;
+    }
+    class RedeclarationArgument extends DeclarationArgument {}
+    class ReplaceableArgument extends DeclarationArgument {}
+
+    // Descriptions and annotation syntax (Appendix A.2.7).
+    class Description extends SyntaxNode {
+        ref string: DescriptionString [0,1] containment;
+        ref annotation: AnnotationClause [0,1] containment;
+    }
+    class DescriptionString extends SyntaxNode {
+        attr literals: String [1,*] nonunique;
+    }
+    class AnnotationClause extends SyntaxNode {
+        ref modification: ClassModification [1,1] containment;
+    }
+
+    // Equations, algorithm statements, and expressions (Appendix A.2.6–A.2.7).
+    abstract class Expression extends SyntaxNode {}
+    abstract class CallTarget extends Expression {}
+
+    class IfExpression extends Expression {
+      ref branches: ExpressionBranch [1,*] containment;
+      ref fallback: Expression [1,1] containment;
+    }
+
+    class ExpressionBranch extends SyntaxNode {
+      ref condition: Expression [1,1] containment;
+      ref value: Expression [1,1] containment;
+    }
+
+    class RangeExpression extends Expression {
+      ref first: Expression [1,1] containment;
+      ref step: Expression [0,1] containment;
+      ref last: Expression [1,1] containment;
+    }
+
+    class UnaryExpression extends Expression {
+      attr operator: String [1,1];
+      ref operand: Expression [1,1] containment;
+    }
+
+    class BinaryExpression extends Expression {
+      attr operator: String [1,1];
+      ref left: Expression [1,1] containment;
+      ref right: Expression [1,1] containment;
+    }
+
+    abstract class NumericLiteral extends Expression {
+      attr spelling: String [1,1];
+      attr unit: String [0,1];
+      ref unitSyntax: UnitExpression [0,1] containment;
+    }
+
+    class IntegerLiteral extends NumericLiteral {}
+    class RealLiteral extends NumericLiteral {}
+
+    class StringLiteral extends Expression {
+      attr spelling: String [1,1];
+    }
+
+    class BooleanLiteral extends Expression {
+      attr value: Bool [0,1] default false;
+    }
+
+    class TimeExpression extends Expression {}
+    class EndExpression extends Expression {}
+
+    class ComponentReference extends CallTarget {
+      attr absolute: Bool [0,1] default false;
+      ref segments: ReferenceSegment [1,*] containment;
+    }
+
+    class ReferenceSegment extends SyntaxNode {
+      attr name: String [1,1];
+      ref subscripts: SubscriptList [0,1] containment;
+    }
+
+    abstract class ResultReference extends SyntaxNode {}
+    abstract class ResultReferenceAtom extends ResultReference {}
+
+    class ComponentResultReference extends ResultReferenceAtom {
+      ref component: ComponentReference [1,1] containment;
+    }
+
+    class TimeResultReference extends ResultReferenceAtom {}
+
+    class DerivativeResultReference extends ResultReference {
+      ref target: ResultReferenceAtom [1,1] containment;
+      attr order: String [0,1];
+    }
+
+    class SubscriptList extends SyntaxNode {
+      ref items: Subscript [1,*] containment;
+    }
+
+    abstract class Subscript extends SyntaxNode {}
+    class WholeSubscript extends Subscript {}
+
+    class ExpressionSubscript extends Subscript {
+      ref value: Expression [1,1] containment;
+    }
+
+    class OutputExpressionList extends Expression {
+      ref slots: OutputSlot [0,*] containment;
+    }
+
+    class OutputSlot extends SyntaxNode {
+      ref value: Expression [0,1] containment;
+    }
+
+    class IndexExpression extends Expression {
+      ref base: OutputExpressionList [1,1] containment;
+      ref subscripts: SubscriptList [1,1] containment;
+    }
+
+    class MemberExpression extends Expression {
+      ref base: OutputExpressionList [1,1] containment;
+      attr member: String [1,1];
+    }
+
+    class MatrixExpression extends Expression {
+      ref rows: MatrixRow [1,*] containment;
+    }
+
+    class MatrixRow extends SyntaxNode {
+      ref values: Expression [1,*] containment;
+    }
+
+    class ArrayExpression extends Expression {
+      ref elements: Expression [1,*] containment;
+    }
+
+    class ArrayComprehension extends Expression {
+      ref element: Expression [1,1] containment;
+      ref indices: ForIndex [1,*] containment;
+    }
+
+    class ForIndex extends SyntaxNode {
+      attr name: String [1,1];
+      ref range: Expression [0,1] containment;
+    }
+
+    class CallExpression extends Expression {
+      ref callee: CallTarget [1,1] containment;
+      ref arguments: CallArgument [0,*] containment;
+    }
+
+    class BuiltinCallee extends CallTarget {
+      attr name: String [1,1];
+    }
+
+    abstract class CallArgument extends SyntaxNode {}
+
+    class PositionalArgument extends CallArgument {
+      ref value: Expression [1,1] containment;
+    }
+
+    class NamedArgument extends CallArgument {
+      attr name: String [1,1];
+      ref value: Expression [1,1] containment;
+    }
+
+    class ReductionArgument extends CallArgument {
+      ref expression: Expression [1,1] containment;
+      ref indices: ForIndex [1,*] containment;
+    }
+
+    class PartialApplication extends Expression {
+      ref target: TypeSpecifier [1,1] containment;
+      ref arguments: NamedArgument [0,*] containment;
+    }
+
+    abstract class Equation extends SyntaxNode {
+      ref description: Description [0,1] containment;
+    }
+
+    class EqualityEquation extends Equation {
+      ref left: Expression [1,1] containment;
+      ref right: Expression [1,1] containment;
+    }
+
+    class CallEquation extends Equation {
+      ref call: CallExpression [1,1] containment;
+    }
+
+    class ConnectEquation extends Equation {
+      ref left: ComponentReference [1,1] containment;
+      ref right: ComponentReference [1,1] containment;
+    }
+
+    class IfEquation extends Equation {
+      ref branches: EquationBranch [1,*] containment;
+      ref otherwise: ElseEquationBranch [0,1] containment;
+    }
+
+    class WhenEquation extends Equation {
+      ref branches: EquationBranch [1,*] containment;
+    }
+
+    class ForEquation extends Equation {
+      ref indices: ForIndex [1,*] containment;
+      ref equations: Equation [0,*] containment;
+    }
+
+    class EquationBranch extends SyntaxNode {
+      ref condition: Expression [1,1] containment;
+      ref equations: Equation [0,*] containment;
+    }
+
+    class ElseEquationBranch extends SyntaxNode {
+      ref equations: Equation [0,*] containment;
+    }
+
+    abstract class Statement extends SyntaxNode {
+      ref description: Description [0,1] containment;
+    }
+
+    class ComponentAssignment extends Statement {
+      ref target: ComponentReference [1,1] containment;
+      ref value: Expression [1,1] containment;
+    }
+
+    class DerivativeAssignment extends Statement {
+      ref target: ComponentReference [1,1] containment;
+      ref value: Expression [1,1] containment;
+    }
+
+    class TupleAssignment extends Statement {
+      ref outputs: OutputExpressionList [1,1] containment;
+      ref call: CallExpression [1,1] containment;
+    }
+
+    class CallStatement extends Statement {
+      ref call: CallExpression [1,1] containment;
+    }
+
+    class BreakStatement extends Statement {}
+    class ReturnStatement extends Statement {}
+
+    class IfStatement extends Statement {
+      ref branches: StatementBranch [1,*] containment;
+      ref otherwise: ElseStatementBranch [0,1] containment;
+    }
+
+    class WhenStatement extends Statement {
+      ref branches: StatementBranch [1,*] containment;
+    }
+
+    class ForStatement extends Statement {
+      ref indices: ForIndex [1,*] containment;
+      ref statements: Statement [0,*] containment;
+    }
+
+    class WhileStatement extends Statement {
+      ref condition: Expression [1,1] containment;
+      ref statements: Statement [0,*] containment;
+    }
+
+    class StatementBranch extends SyntaxNode {
+      ref condition: Expression [1,1] containment;
+      ref statements: Statement [0,*] containment;
+    }
+
+    class ElseStatementBranch extends SyntaxNode {
+      ref statements: Statement [0,*] containment;
+    }
+
+    // Modelica 3.7 section 19.1. Units preserve exact symbol and exponent spellings.
+    class UnitExpression extends SyntaxNode {
+        ref numerator: UnitTerm [1,1] containment;
+        ref denominator: UnitTerm [0,1] containment;
+    }
+
+    abstract class UnitTerm extends SyntaxNode {}
+    class DimensionlessUnit extends UnitTerm {}
+    class UnitProduct extends UnitTerm {
+        ref factors: UnitFactor [1,*] containment;
+    }
+    class UnitGroup extends UnitTerm {
+        ref expression: UnitExpression [1,1] containment;
+    }
+    class UnitFactor extends UnitTerm {
+        attr symbol: String [1,1];
+        ref exponent: UnitExponent [0,1] containment;
+    }
+    class UnitExponent extends SyntaxNode {
+        attr sign: String [0,1];
+        attr numerator: String [1,1];
+        attr denominator: String [0,1];
+    }
+
+    // Derived declaration links, stored in a separate model resource.
+    enum BindingKind {
+        Resolved = 0;
+        Builtin = 1;
+        Deferred = 2;
+        Missing = 3;
+        Ambiguous = 4;
+    }
+    class BindingAnalysis {
+        ref bindings: DeclarationBinding [0,*] containment;
+    }
+    class DeclarationBinding {
+        ref source: SyntaxNode [1,1];
+        ref target: SyntaxNode [0,1];
+        attr path: String [1,*] nonunique;
+        attr status: BindingKind [1,1];
+        attr detail: String [0,1];
+    }
+}
