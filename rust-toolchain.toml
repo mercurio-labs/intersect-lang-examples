@@ -1,0 +1,6 @@
+# The Rust release every Intersect repository builds with. It includes the
+# WASM target, which the Toolkit and the browser examples need.
+[toolchain]
+channel = "1.99.1"
+components = ["rustfmt", "clippy"]
+targets = ["wasm32-unknown-unknown"]
