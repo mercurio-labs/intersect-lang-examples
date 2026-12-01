@@ -4,13 +4,16 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
 publish = false
+# The crate also builds the pack tool (src/bin/sysml-pack.rs).
+default-run = "intersect-analysis"
 
 [dependencies]
 intersect-run = { git = "https://github.com/mercurio-labs/intersect-run.git", rev = "80ca698c01c80ad545d0f8f3b63715fabe06c99a" }
 intersect-model = "=0.1.0-alpha.2"
 intersect-text = "=0.1.0-alpha.2"
-intersect-kerml = { git = "https://github.com/mercurio-labs/intersect-lang-kerml.git", rev = "57c8c9806d9603f7faa07828435ac0f94fb070bc" }
-intersect-kerml-eval = { git = "https://github.com/mercurio-labs/intersect-lang-kerml.git", rev = "57c8c9806d9603f7faa07828435ac0f94fb070bc" }
+intersect-kerml = { git = "https://github.com/mercurio-labs/intersect-lang-kerml.git", rev = "4df760f0f5c0995dac566c0508e28dbb90a0b831" }
+intersect-kerml-eval = { git = "https://github.com/mercurio-labs/intersect-lang-kerml.git", rev = "4df760f0f5c0995dac566c0508e28dbb90a0b831" }
+intersect-kerml-pack = { git = "https://github.com/mercurio-labs/intersect-lang-kerml.git", rev = "4df760f0f5c0995dac566c0508e28dbb90a0b831" }
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.149"
 

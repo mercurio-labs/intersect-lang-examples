@@ -3,11 +3,8 @@
 
 import argparse
 import json
-import os
-import shutil
 import subprocess
 import sys
-from tempfile import TemporaryDirectory
 from pathlib import Path
 
 root = Path(__file__).resolve().parent
@@ -42,26 +39,14 @@ if arguments[:1] == ["pack"]:
         package for package in metadata["packages"] if package["name"] == "intersect-kerml"
     )
     crate = Path(language["manifest_path"]).parent
-    builder = root / "target/sysml-pack-builder"
-    builder.mkdir(parents=True, exist_ok=True)
-    env = dict(os.environ)
-    env.setdefault("CARGO_TARGET_DIR", str(builder / "target"))
-    with TemporaryDirectory(prefix="project-", dir=builder) as temporary:
-        project = Path(temporary)
-        manifest = project / "Cargo.toml"
-        example = json.dumps((crate / "examples/sysml_pack.rs").as_posix(), ensure_ascii=False)
-        manifest.write_text(
-            (root / "Cargo.toml").read_text(encoding="utf-8")
-            + f'\n[[bin]]\nname = "sysml-pack"\npath = {example}\n',
-            encoding="utf-8",
-        )
-        shutil.copyfile(root / "Cargo.lock", project / "Cargo.lock")
-        arguments = [
-            "--", "run", "--locked", "--offline", "--release", "--manifest-path", str(manifest),
-            "--", "build", str(crate.parents[1]), str(options.output.resolve()), "--library",
-        ]
-        if options.previous:
-            arguments.extend(["--previous", str(options.previous.resolve())])
-        raise SystemExit(run(arguments, env))
+    # The pack tool is a binary of this crate, so it is compiled with the same
+    # language crates and features as the analysis command that reads the pack.
+    arguments = [
+        "--", "run", "--locked", "--offline", "--release", "--bin", "sysml-pack",
+        "--", "build", str(crate.parents[1]), str(options.output.resolve()), "--library",
+    ]
+    if options.previous:
+        arguments.extend(["--previous", str(options.previous.resolve())])
+    raise SystemExit(run(arguments))
 
 raise SystemExit(run(arguments))
