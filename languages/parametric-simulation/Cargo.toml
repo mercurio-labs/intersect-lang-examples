@@ -17,7 +17,7 @@ name = "all"
 path = "tests/all.rs"
 
 [dependencies]
-intersect-run = { git = "https://github.com/mercurio-labs/intersect-run.git", rev = "57f43438fd9ea035c80f539a3749b49a9995577e" }
+intersect-run = { git = "https://github.com/mercurio-labs/intersect-run.git", rev = "80ca698c01c80ad545d0f8f3b63715fabe06c99a" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-intersect-model = { git = "https://github.com/mercurio-labs/intersect-model.git", rev = "c88df67e640ca6d31b9276c992cc759e541fb22d" }
+intersect-model = { git = "https://github.com/mercurio-labs/intersect-model.git", rev = "af195f7bba96861a77e7b0ab6c6fda848db1f853" }
