@@ -115,7 +115,7 @@ name = "examples-support"
 version = "0.1.0"
 dependencies = [
  "intersect-model",
- "intersect-xtext",
+ "intersect-text",
  "serde",
 ]
 
@@ -144,10 +144,20 @@ dependencies = [
 ]
 
 [[package]]
-name = "intersect-model"
-version = "0.1.0"
-source = "git+https://github.com/mercurio-labs/intersect-migration?rev=084220f6012478ab35a54bb5397166a5f9150b0d#084220f6012478ab35a54bb5397166a5f9150b0d"
+name = "intersect-build-support"
+version = "0.1.0-alpha.2"
+source = "git+https://github.com/mercurio-labs/intersect-model.git?rev=af195f7bba96861a77e7b0ab6c6fda848db1f853#af195f7bba96861a77e7b0ab6c6fda848db1f853"
 dependencies = [
+ "serde_json",
+ "sha2",
+]
+
+[[package]]
+name = "intersect-model"
+version = "0.1.0-alpha.2"
+source = "git+https://github.com/mercurio-labs/intersect-model.git?rev=af195f7bba96861a77e7b0ab6c6fda848db1f853#af195f7bba96861a77e7b0ab6c6fda848db1f853"
+dependencies = [
+ "intersect-build-support",
  "iri-string",
  "num-bigint",
  "num-integer",
@@ -177,11 +187,13 @@ version = "0.1.0-alpha.2"
 source = "git+https://github.com/mercurio-labs/intersect-run.git?rev=80ca698c01c80ad545d0f8f3b63715fabe06c99a#80ca698c01c80ad545d0f8f3b63715fabe06c99a"
 
 [[package]]
-name = "intersect-xtext"
-version = "0.1.0"
-source = "git+https://github.com/mercurio-labs/intersect-migration?rev=084220f6012478ab35a54bb5397166a5f9150b0d#084220f6012478ab35a54bb5397166a5f9150b0d"
+name = "intersect-text"
+version = "0.1.0-alpha.2"
+source = "git+https://github.com/mercurio-labs/intersect-text.git?rev=a5ceada2c3d378c765a6fd0cbbad6eb572cb3977#a5ceada2c3d378c765a6fd0cbbad6eb572cb3977"
 dependencies = [
+ "intersect-build-support",
  "intersect-model",
+ "rustc-hash",
  "serde",
  "serde_json",
  "sha2",

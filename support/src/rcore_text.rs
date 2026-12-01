@@ -4,8 +4,7 @@ use intersect_model::{
     core::model::Model,
     definitions::{
         bundle::{DefinitionBundle, SourceKind},
-        grammar::Profile,
-        schema::{BundleCompilation, Schema},
+        schema::Schema,
     },
 };
 
@@ -56,10 +55,12 @@ pub fn load_rcore_runtime(
     }
     Ok((package, model))
 }
-use intersect_xtext::{
+use intersect_text::{
     EvaluationLimits,
     document::{AnalysisLimits, DocumentLanguage},
+    grammar::Profile,
     ordinary,
+    package::BundleCompilation,
 };
 
 pub fn load_rcore_text(

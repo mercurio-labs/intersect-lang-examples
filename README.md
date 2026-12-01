@@ -17,8 +17,7 @@ The alpha.2 Toolkit builds from exact Model and Text source revisions. The
 downloadable Rust runner pins registry `0.1.0-alpha.2`. Its lock was checked
 against the rehearsal archives and needs the published crate checksums before
 public distribution. The native examples and the Petri, Catalog, and Stopwatch
-browser adapters still depend on the earlier private combined core. Building
-those examples or the whole Pages site requires read access to that repository.
+browser adapters build on the same Model and Text revisions.
 [Toolkit runtime manifest](toolkit/runtime.json) · [Runner dependencies](toolkit/runner/Cargo.toml) · [Native examples workspace](Cargo.toml)
 
 The browser demos run in WebAssembly workers. Petri browser runs accept up to 64 KiB each of model and scenario text, 1,000 scenario inputs, a one-hour horizon, and unsigned 32-bit seeds. They enforce 1,000 steps per instant and 10,000 total steps and events. The UI reports when a budget stops a run and lets you cancel work.
@@ -63,7 +62,7 @@ npm --prefix toolkit run build
 npm --prefix toolkit run preview -- --host 127.0.0.1 --port 4173 --strictPort
 ```
 
-To build the whole site, also install Python 3, `wasm-pack` 0.14.0, and configure Git access to the combined core named in the workspace manifest. Open `http://localhost:8000/` so the browser can load the module workers over HTTP.
+To build the whole site, also install Python 3 and `wasm-pack` 0.14.0. Open `http://localhost:8000/` so the browser can load the module workers over HTTP.
 
 ```sh
 cargo install wasm-pack --version 0.14.0 --locked
@@ -106,7 +105,7 @@ Toolkit's model pack includes the authored model and editable files in addition 
 
 ## Checks
 
-Read the contributor guide for test tiers. Run these checks for the native examples after configuring access to the pinned private core. Full browser and Pages checks run in the web workflow. [Contributor guide](AGENTS.md) · [Native CI](.github/workflows/ci.yml) · [Browser CI](.github/workflows/web.yml)
+Read the contributor guide for test tiers. Run these checks for the native examples. Full browser and Pages checks run in the web workflow. [Contributor guide](AGENTS.md) · [Native CI](.github/workflows/ci.yml) · [Browser CI](.github/workflows/web.yml)
 
 ```sh
 cargo fmt --all --check
@@ -116,12 +115,12 @@ python -B tools/test_report.py run -- --profile test-fast --workspace --lib --bi
 
 ### Working with a local core
 
-Check out the pinned combined core revision in a sibling directory named `intersect`. To test local edits in those crates, supply Cargo's path patches on the command line. Use the same patches for Clippy.
+Check out Model and Text at the pinned revisions. To test local edits in those crates, supply Cargo's path patches on the command line, naming your checkouts. Use the same patches for Clippy.
 
 ```sh
 python -B tools/test_report.py run -- --profile test-fast --workspace --lib --bins --tests \
-  --config 'patch."https://github.com/mercurio-labs/intersect-migration".intersect-model.path="../intersect/crates/intersect-model"' \
-  --config 'patch."https://github.com/mercurio-labs/intersect-migration".intersect-xtext.path="../intersect/crates/intersect-xtext"'
+  --config 'patch."https://github.com/mercurio-labs/intersect-model.git".intersect-model.path="<intersect-model checkout>/crates/intersect-model"' \
+  --config 'patch."https://github.com/mercurio-labs/intersect-text.git".intersect-text.path="<intersect-text checkout>/crates/intersect-text"'
 ```
 
 The patches can rewrite the local lockfile. Commit lockfile changes only with the intended Git revision resolved. A fresh offline build needs the revision in Cargo's Git cache.
