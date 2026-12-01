@@ -119,9 +119,8 @@ Check out the pinned combined core revision in a sibling directory named `inters
 
 ```sh
 python -B tools/test_report.py run -- --profile test-fast --workspace --lib --bins --tests \
-  --config 'patch."https://github.com/mercurio-labs/intersect".intersect-model.path="../intersect/crates/intersect-model"' \
-  --config 'patch."https://github.com/mercurio-labs/intersect".intersect-xtext.path="../intersect/crates/intersect-xtext"' \
-  --config 'patch."https://github.com/mercurio-labs/intersect".intersect-run.path="../intersect/crates/intersect-run"'
+  --config 'patch."https://github.com/mercurio-labs/intersect-migration".intersect-model.path="../intersect/crates/intersect-model"' \
+  --config 'patch."https://github.com/mercurio-labs/intersect-migration".intersect-xtext.path="../intersect/crates/intersect-xtext"'
 ```
 
 The patches can rewrite the local lockfile. Commit lockfile changes only with the intended Git revision resolved. A fresh offline build needs the revision in Cargo's Git cache.
