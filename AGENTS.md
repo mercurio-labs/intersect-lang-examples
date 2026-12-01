@@ -5,9 +5,10 @@ core architecture and release plans are in mercurio-labs/intersect-model and
 mercurio-labs/intersect-text at docs/architecture.md and docs/release-plan.md.
 
 - The focused Toolkit alpha pins Text in toolkit/runtime.json; Text pins Model.
-  Land Model first, then Text, then update this pin. The legacy gallery still uses
-  the combined core and is outside the focused alpha qualification. Keep that
-  separate source identity explicit; use documented overrides only for local work.
+  Land Model first, then Text, then update this pin. The gallery's crates in the
+  root workspace build on the same Model and Text revisions as the rest of the
+  repository; the gallery is still outside the focused alpha qualification. Use
+  documented overrides only for local work.
 
 - Use `develop` as the default base for new branches and managed worktrees.
   Specify it explicitly; use another base only when the user requests it.

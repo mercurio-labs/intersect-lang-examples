@@ -9,9 +9,9 @@ use intersect_model::definitions::{
         FileDigest, LanguagePack, PackBuilder, PackHeader, PackPart, PackRecipe,
         PackSectionEncoding, PackSectionFlags, PartKeyInput, canonical_json, part_key,
     },
-    preparation::SavedOrdinaryDefinition,
     rcore_scope::{load_bindings, save_bindings},
 };
+use intersect_text::preparation::SavedOrdinaryDefinition;
 use serde::{Deserialize, Serialize};
 
 const SECTION: &str = "definition";
@@ -44,7 +44,7 @@ fn header(language: &Language<'_>) -> PackHeader {
             ),
             (
                 "intersect-xtext".into(),
-                intersect_xtext::SOURCE_IDENTITY.into(),
+                intersect_text::SOURCE_IDENTITY.into(),
             ),
         ]
         .into(),

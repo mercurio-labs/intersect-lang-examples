@@ -8,5 +8,5 @@ publish.workspace = true
 
 [dependencies]
 intersect-model.workspace = true
-intersect-xtext.workspace = true
+intersect-text.workspace = true
 serde.workspace = true

@@ -10,10 +10,10 @@ license = "MIT"
 publish = false
 
 [workspace.dependencies]
-# All core crates use the same revision. See "Working with a local core" in README.md.
-# The pre-split core is archived; its history is kept whole in intersect-migration.
-intersect-model = { git = "https://github.com/mercurio-labs/intersect-migration", rev = "084220f6012478ab35a54bb5397166a5f9150b0d" }
-intersect-xtext = { git = "https://github.com/mercurio-labs/intersect-migration", rev = "084220f6012478ab35a54bb5397166a5f9150b0d" }
+# The same Model, Text and Run revisions as the other workspaces in this repository.
+# See "Working with a local core" in README.md.
+intersect-model = { git = "https://github.com/mercurio-labs/intersect-model.git", rev = "af195f7bba96861a77e7b0ab6c6fda848db1f853" }
+intersect-text = { git = "https://github.com/mercurio-labs/intersect-text.git", rev = "a5ceada2c3d378c765a6fd0cbbad6eb572cb3977" }
 intersect-run = { git = "https://github.com/mercurio-labs/intersect-run.git", rev = "80ca698c01c80ad545d0f8f3b63715fabe06c99a" }
 examples-support = { path = "support" }
 examples-catalog = { path = "languages/catalog" }

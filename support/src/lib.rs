@@ -7,28 +7,28 @@ use intersect_model::{
     definitions::{
         bundle::{DefinitionBundle, DefinitionSource, SourceKind},
         ecore::ParseLimits,
-        grammar::Profile,
-        preparation::PreparedLanguageDefinition,
         rcore_behavior::ir_v2::Limits,
         rcore_scope::{
             BindingKind, VerifiedScope, compile_binding_kinds_with_source_limits,
             source_scope_bindings, source_validate_bindings,
         },
-        schema::{BundleCompilation, CompilationSourcePolicy},
     },
     frozen_scopes::RcoreScopes,
 };
-use intersect_xtext::{
+use intersect_text::{
     EvaluationLimits,
     document::AnalysisLimits,
     draft::{DraftLanguage, GrammarPolicy, OpenDraftCapability},
+    grammar::Profile,
+    package::{BundleCompilation, CompilationSourcePolicy},
+    preparation::PreparedLanguageDefinition,
 };
 use std::sync::Arc;
 
 mod pack;
 mod rcore_text;
 
-pub use intersect_xtext::Source;
+pub use intersect_text::Source;
 pub use pack::{MAX_EXAMPLE_PACK_BYTES, build_pack, load_pack};
 pub use rcore_text::{load_rcore_runtime, load_rcore_text};
 
@@ -171,8 +171,8 @@ fn compile_language<T>(
     let migration =
         intersect_model::migration::migrate_ecore_bundle(input.bundle.clone(), &targets)
             .map_err(|error| format!("Prepare structure origin: {error}"))?;
-    let input = migration.remap_compilation(&input)?;
-    let definition = intersect_xtext::compiler::prepare_bundle_with_borrowed_authored_validation(
+    let input = intersect_text::migration::remap_compilation(&migration, &input)?;
+    let definition = intersect_text::compiler::prepare_bundle_with_borrowed_authored_validation(
         &input,
         &migration,
         PROFILE,
@@ -217,7 +217,7 @@ fn binding_input(
         .sources
         .iter()
         .find(|source| {
-            source.id == definition.selection().ecore && source.kind == SourceKind::Rcore
+            source.id == *definition.selection().ecore && source.kind == SourceKind::Rcore
         })
         .ok_or("Prepared language has no Rcore structure")?
         .clone();
