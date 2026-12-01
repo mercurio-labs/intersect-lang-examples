@@ -93,7 +93,7 @@ dependencies = [
 [[package]]
 name = "intersect-build-support"
 version = "0.1.0-alpha.2"
-source = "git+https://github.com/mercurio-labs/intersect-model.git?rev=11c33990a50cb4074d4f97619687a6b33358e560#11c33990a50cb4074d4f97619687a6b33358e560"
+source = "git+https://github.com/mercurio-labs/intersect-model.git?rev=af195f7bba96861a77e7b0ab6c6fda848db1f853#af195f7bba96861a77e7b0ab6c6fda848db1f853"
 dependencies = [
  "serde_json",
  "sha2",
@@ -102,7 +102,7 @@ dependencies = [
 [[package]]
 name = "intersect-kerml"
 version = "0.1.0"
-source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=ab93ba93713797feb0abc1d2a16c042cbd9845c7#ab93ba93713797feb0abc1d2a16c042cbd9845c7"
+source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=57c8c9806d9603f7faa07828435ac0f94fb070bc#57c8c9806d9603f7faa07828435ac0f94fb070bc"
 dependencies = [
  "intersect-build-support",
  "intersect-kpar",
@@ -118,7 +118,7 @@ dependencies = [
 [[package]]
 name = "intersect-kerml-eval"
 version = "0.1.0"
-source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=ab93ba93713797feb0abc1d2a16c042cbd9845c7#ab93ba93713797feb0abc1d2a16c042cbd9845c7"
+source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=57c8c9806d9603f7faa07828435ac0f94fb070bc#57c8c9806d9603f7faa07828435ac0f94fb070bc"
 dependencies = [
  "intersect-kerml",
  "intersect-model",
@@ -131,7 +131,7 @@ dependencies = [
 [[package]]
 name = "intersect-kpar"
 version = "0.1.0"
-source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=ab93ba93713797feb0abc1d2a16c042cbd9845c7#ab93ba93713797feb0abc1d2a16c042cbd9845c7"
+source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=57c8c9806d9603f7faa07828435ac0f94fb070bc#57c8c9806d9603f7faa07828435ac0f94fb070bc"
 dependencies = [
  "crc32fast",
  "iri-string",
@@ -144,7 +144,7 @@ dependencies = [
 [[package]]
 name = "intersect-load"
 version = "0.1.0-alpha.2"
-source = "git+https://github.com/mercurio-labs/intersect-text.git?rev=69e2303c7f3ce57c189ea2d8856f54ade1cab0be#69e2303c7f3ce57c189ea2d8856f54ade1cab0be"
+source = "git+https://github.com/mercurio-labs/intersect-text.git?rev=a5ceada2c3d378c765a6fd0cbbad6eb572cb3977#a5ceada2c3d378c765a6fd0cbbad6eb572cb3977"
 dependencies = [
  "intersect-build-support",
  "intersect-model",
@@ -155,7 +155,7 @@ dependencies = [
 [[package]]
 name = "intersect-model"
 version = "0.1.0-alpha.2"
-source = "git+https://github.com/mercurio-labs/intersect-model.git?rev=11c33990a50cb4074d4f97619687a6b33358e560#11c33990a50cb4074d4f97619687a6b33358e560"
+source = "git+https://github.com/mercurio-labs/intersect-model.git?rev=af195f7bba96861a77e7b0ab6c6fda848db1f853#af195f7bba96861a77e7b0ab6c6fda848db1f853"
 dependencies = [
  "intersect-build-support",
  "iri-string",
@@ -173,7 +173,7 @@ dependencies = [
 [[package]]
 name = "intersect-run"
 version = "0.1.0-alpha.2"
-source = "git+https://github.com/mercurio-labs/intersect-run.git?rev=57f43438fd9ea035c80f539a3749b49a9995577e#57f43438fd9ea035c80f539a3749b49a9995577e"
+source = "git+https://github.com/mercurio-labs/intersect-run.git?rev=80ca698c01c80ad545d0f8f3b63715fabe06c99a#80ca698c01c80ad545d0f8f3b63715fabe06c99a"
 dependencies = [
  "intersect-run-catalog",
  "serde",
@@ -184,12 +184,12 @@ dependencies = [
 [[package]]
 name = "intersect-run-catalog"
 version = "0.1.0-alpha.2"
-source = "git+https://github.com/mercurio-labs/intersect-run.git?rev=57f43438fd9ea035c80f539a3749b49a9995577e#57f43438fd9ea035c80f539a3749b49a9995577e"
+source = "git+https://github.com/mercurio-labs/intersect-run.git?rev=80ca698c01c80ad545d0f8f3b63715fabe06c99a#80ca698c01c80ad545d0f8f3b63715fabe06c99a"
 
 [[package]]
 name = "intersect-text"
 version = "0.1.0-alpha.2"
-source = "git+https://github.com/mercurio-labs/intersect-text.git?rev=69e2303c7f3ce57c189ea2d8856f54ade1cab0be#69e2303c7f3ce57c189ea2d8856f54ade1cab0be"
+source = "git+https://github.com/mercurio-labs/intersect-text.git?rev=a5ceada2c3d378c765a6fd0cbbad6eb572cb3977#a5ceada2c3d378c765a6fd0cbbad6eb572cb3977"
 dependencies = [
  "intersect-build-support",
  "intersect-model",
