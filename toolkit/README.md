@@ -95,6 +95,24 @@ The public workbench is hosted at
 The Browser examples workflow deploys the verified artifact from `main`, including
 checks at the GitHub Pages project prefix and a full Monaco/workbench startup.
 
+## Language tools in Mercurio
+
+The full Toolkit build includes a language tool module for Mercurio Workbench.
+It compiles the current Rcore and Xtext buffers in the Toolkit browser worker
+and uses the same query pane as the standalone Toolkit. Editing and saving
+project files stays in Mercurio's source editor. The example project includes
+two `.library` resources, and custom grammars can use `.model` resources.
+
+To add the module to an already built local examples site, run this from the
+language-examples repository root.
+
+```sh
+node toolkit/scripts/install-workbench-widget.mjs dist/toolkit
+```
+
+Serve that examples build through the connected server's `--examples-dist`
+option. The Workbench loads the module and its WASM from the same origin.
+
 ## Explorer, language helpers and runnable downloads
 
 The workbench follows Mercurio's light/dark palette and three-pane layout.

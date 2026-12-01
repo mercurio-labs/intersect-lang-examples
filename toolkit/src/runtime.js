@@ -1,6 +1,8 @@
 // Thin WASM host transport. No parser, model engine or semantic rules in JS.
 export async function loadRuntime({ retainedEncodedLimit } = {}) {
-  const response = await fetch(new URL(`${import.meta.env.BASE_URL}intersect_web.wasm`, self.location.origin));
+  const response = await fetch(import.meta.env
+    ? new URL(`${import.meta.env.BASE_URL}intersect_web.wasm`, self.location.origin)
+    : new URL('./intersect_web.wasm', import.meta.url));
   if (!response.ok) throw new Error('WASM runtime missing. Run npm run wasm.');
   const moduleBytes=await response.arrayBuffer();
   const runtimeIdentity=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',moduleBytes)),byte=>byte.toString(16).padStart(2,'0')).join('');
