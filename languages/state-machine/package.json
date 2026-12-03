@@ -11,7 +11,7 @@
     "test:browser": "playwright test"
   },
   "dependencies": {
-    "@intersect/visualization": "git+https://github.com/mercurio-labs/intersect-views.git#ca1a6f2e40a265db49a59f7114d3527fed70c174"
+    "@intersect/visualization": "git+https://github.com/mercurio-labs/intersect-views.git#97520f96fd3816ea381f3b32405314fe2a4c647f"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
