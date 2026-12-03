@@ -19,7 +19,7 @@ crate-type = ["rlib", "cdylib"]
 [dependencies]
 intersect-model = { git = "https://github.com/mercurio-labs/intersect-model.git", rev = "68d2f7e1a3f7d3793f587f20d85e7d1080335dd4" }
 intersect-run = { git = "https://github.com/mercurio-labs/intersect-run.git", rev = "80ca698c01c80ad545d0f8f3b63715fabe06c99a" }
-intersect-view-host = { git = "https://github.com/mercurio-labs/intersect-views.git", rev = "363947213c03a0226a9855ec02d77f9e74a7a4a9" }
+intersect-view-host = { git = "https://github.com/mercurio-labs/intersect-views.git", rev = "a41cbe512bf13cb32dba974414619ce0b039ea4f" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.10"
