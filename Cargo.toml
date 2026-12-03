@@ -13,7 +13,7 @@ publish = false
 # The same Model, Text and Run revisions as the other workspaces in this repository.
 # See "Working with a local core" in README.md.
 intersect-model = { git = "https://github.com/mercurio-labs/intersect-model.git", rev = "68d2f7e1a3f7d3793f587f20d85e7d1080335dd4" }
-intersect-text = { git = "https://github.com/mercurio-labs/intersect-text.git", rev = "787cd56fe4169d9168e06e92621e0b4a310630ea" }
+intersect-text = { git = "https://github.com/mercurio-labs/intersect-text.git", rev = "1de53b6a4b7746b5323a2fb633ec72fab7ad913a" }
 intersect-run = { git = "https://github.com/mercurio-labs/intersect-run.git", rev = "80ca698c01c80ad545d0f8f3b63715fabe06c99a" }
 examples-support = { path = "support" }
 examples-catalog = { path = "languages/catalog" }

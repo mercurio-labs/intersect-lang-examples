@@ -103,7 +103,7 @@ dependencies = [
 [[package]]
 name = "intersect-kerml"
 version = "0.1.0"
-source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=9eade9a05d1addece3069188db17c515c01c8399#9eade9a05d1addece3069188db17c515c01c8399"
+source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=7952c56f8cc7aa634d74b6e0fa897dc7cfab6713#7952c56f8cc7aa634d74b6e0fa897dc7cfab6713"
 dependencies = [
  "intersect-build-support",
  "intersect-kpar",
@@ -119,7 +119,7 @@ dependencies = [
 [[package]]
 name = "intersect-kerml-eval"
 version = "0.1.0"
-source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=9eade9a05d1addece3069188db17c515c01c8399#9eade9a05d1addece3069188db17c515c01c8399"
+source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=7952c56f8cc7aa634d74b6e0fa897dc7cfab6713#7952c56f8cc7aa634d74b6e0fa897dc7cfab6713"
 dependencies = [
  "intersect-kerml",
  "intersect-model",
@@ -132,7 +132,7 @@ dependencies = [
 [[package]]
 name = "intersect-kerml-pack"
 version = "0.1.0"
-source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=9eade9a05d1addece3069188db17c515c01c8399#9eade9a05d1addece3069188db17c515c01c8399"
+source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=7952c56f8cc7aa634d74b6e0fa897dc7cfab6713#7952c56f8cc7aa634d74b6e0fa897dc7cfab6713"
 dependencies = [
  "intersect-kerml",
  "intersect-model",
@@ -144,7 +144,7 @@ dependencies = [
 [[package]]
 name = "intersect-kpar"
 version = "0.1.0"
-source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=9eade9a05d1addece3069188db17c515c01c8399#9eade9a05d1addece3069188db17c515c01c8399"
+source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=7952c56f8cc7aa634d74b6e0fa897dc7cfab6713#7952c56f8cc7aa634d74b6e0fa897dc7cfab6713"
 dependencies = [
  "crc32fast",
  "iri-string",
@@ -157,7 +157,7 @@ dependencies = [
 [[package]]
 name = "intersect-load"
 version = "0.1.0-alpha.2"
-source = "git+https://github.com/mercurio-labs/intersect-text.git?rev=787cd56fe4169d9168e06e92621e0b4a310630ea#787cd56fe4169d9168e06e92621e0b4a310630ea"
+source = "git+https://github.com/mercurio-labs/intersect-text.git?rev=1de53b6a4b7746b5323a2fb633ec72fab7ad913a#1de53b6a4b7746b5323a2fb633ec72fab7ad913a"
 dependencies = [
  "intersect-build-support",
  "intersect-model",
@@ -202,7 +202,7 @@ source = "git+https://github.com/mercurio-labs/intersect-run.git?rev=80ca698c01c
 [[package]]
 name = "intersect-text"
 version = "0.1.0-alpha.2"
-source = "git+https://github.com/mercurio-labs/intersect-text.git?rev=787cd56fe4169d9168e06e92621e0b4a310630ea#787cd56fe4169d9168e06e92621e0b4a310630ea"
+source = "git+https://github.com/mercurio-labs/intersect-text.git?rev=1de53b6a4b7746b5323a2fb633ec72fab7ad913a#1de53b6a4b7746b5323a2fb633ec72fab7ad913a"
 dependencies = [
  "intersect-build-support",
  "intersect-model",
