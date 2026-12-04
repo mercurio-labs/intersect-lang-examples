@@ -103,7 +103,7 @@ dependencies = [
 [[package]]
 name = "intersect-kerml"
 version = "0.1.0"
-source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=bf50867e28984f5dd4104624ed8bce3f8387108a#bf50867e28984f5dd4104624ed8bce3f8387108a"
+source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=73afc6e021c00beb8442b78daad8d056e14a870c#73afc6e021c00beb8442b78daad8d056e14a870c"
 dependencies = [
  "intersect-build-support",
  "intersect-kpar",
@@ -119,7 +119,7 @@ dependencies = [
 [[package]]
 name = "intersect-kerml-eval"
 version = "0.1.0"
-source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=bf50867e28984f5dd4104624ed8bce3f8387108a#bf50867e28984f5dd4104624ed8bce3f8387108a"
+source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=73afc6e021c00beb8442b78daad8d056e14a870c#73afc6e021c00beb8442b78daad8d056e14a870c"
 dependencies = [
  "intersect-kerml",
  "intersect-model",
@@ -132,7 +132,7 @@ dependencies = [
 [[package]]
 name = "intersect-kerml-pack"
 version = "0.1.0"
-source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=bf50867e28984f5dd4104624ed8bce3f8387108a#bf50867e28984f5dd4104624ed8bce3f8387108a"
+source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=73afc6e021c00beb8442b78daad8d056e14a870c#73afc6e021c00beb8442b78daad8d056e14a870c"
 dependencies = [
  "intersect-kerml",
  "intersect-model",
@@ -144,7 +144,7 @@ dependencies = [
 [[package]]
 name = "intersect-kpar"
 version = "0.1.0"
-source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=bf50867e28984f5dd4104624ed8bce3f8387108a#bf50867e28984f5dd4104624ed8bce3f8387108a"
+source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=73afc6e021c00beb8442b78daad8d056e14a870c#73afc6e021c00beb8442b78daad8d056e14a870c"
 dependencies = [
  "crc32fast",
  "iri-string",
