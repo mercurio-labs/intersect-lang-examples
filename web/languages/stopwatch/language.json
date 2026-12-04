@@ -4,5 +4,6 @@
   "language": "Stopwatch",
   "description": "Edit a timed script and replay the resulting state transitions.",
   "starter": "Stopwatch Demo",
+  "tool": "Simulation",
   "extensions": ["watch"]
 }

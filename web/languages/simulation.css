@@ -1,5 +1,11 @@
 /* The trace replay of a simulation tool. The pane around it, and the look of
    its headings, inputs and buttons, belong to the page that mounts the tool. */
+.project-trace {
+  border-top: 1px solid var(--border, currentColor);
+  padding-block-start: 10px;
+  margin-block-start: 12px;
+}
+
 .trace-position {
   flex: 1 1 120px;
 }

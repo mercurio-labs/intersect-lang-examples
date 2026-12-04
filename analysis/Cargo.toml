@@ -11,9 +11,9 @@ default-run = "intersect-analysis"
 intersect-run = { git = "https://github.com/mercurio-labs/intersect-run.git", rev = "80ca698c01c80ad545d0f8f3b63715fabe06c99a" }
 intersect-model = "=0.1.0-alpha.2"
 intersect-text = "=0.1.0-alpha.2"
-intersect-kerml = { git = "https://github.com/mercurio-labs/intersect-lang-kerml.git", rev = "192f3985465b9526ef117fec20dad63a7ffaeffe" }
-intersect-kerml-eval = { git = "https://github.com/mercurio-labs/intersect-lang-kerml.git", rev = "192f3985465b9526ef117fec20dad63a7ffaeffe" }
-intersect-kerml-pack = { git = "https://github.com/mercurio-labs/intersect-lang-kerml.git", rev = "192f3985465b9526ef117fec20dad63a7ffaeffe" }
+intersect-kerml = { git = "https://github.com/mercurio-labs/intersect-lang-kerml.git", rev = "1e0bf0e4b6f5602abe0fe116d2077df888761176" }
+intersect-kerml-eval = { git = "https://github.com/mercurio-labs/intersect-lang-kerml.git", rev = "1e0bf0e4b6f5602abe0fe116d2077df888761176" }
+intersect-kerml-pack = { git = "https://github.com/mercurio-labs/intersect-lang-kerml.git", rev = "1e0bf0e4b6f5602abe0fe116d2077df888761176" }
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.149"
 

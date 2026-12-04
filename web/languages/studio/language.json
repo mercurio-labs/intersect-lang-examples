@@ -4,5 +4,6 @@
   "language": "Rcore / Xtext",
   "description": "Edit the Library metamodel and grammar, analyze examples, and query the checked model.",
   "starter": "Library Language",
+  "tool": "Language tools",
   "extensions": ["library", "rcore", "xtext", "model"]
 }

@@ -1,7 +1,7 @@
 {
   "movedFrom": {
-    "repository": "https://github.com/mercurio-labs/intersect-views",
-    "revision": "a41cbe512bf13cb32dba974414619ce0b039ea4f",
+    "source": "https://github.com/mercurio-labs/intersect-views",
+    "commit": "a41cbe512bf13cb32dba974414619ce0b039ea4f",
     "path": "languages/fmea",
     "date": "2026-12-04",
     "leftBehind": [
