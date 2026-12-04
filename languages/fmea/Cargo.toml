@@ -22,8 +22,8 @@ milestone-tests = []
 [dependencies]
 intersect-model = { git = "https://github.com/mercurio-labs/intersect-model.git", rev = "68d2f7e1a3f7d3793f587f20d85e7d1080335dd4" }
 intersect-text = { git = "https://github.com/mercurio-labs/intersect-text.git", rev = "1de53b6a4b7746b5323a2fb633ec72fab7ad913a" }
-intersect-views = { git = "https://github.com/mercurio-labs/intersect-views.git", rev = "a41cbe512bf13cb32dba974414619ce0b039ea4f" }
-intersect-view-host = { git = "https://github.com/mercurio-labs/intersect-views.git", rev = "a41cbe512bf13cb32dba974414619ce0b039ea4f" }
+intersect-views = { git = "https://github.com/mercurio-labs/intersect-views.git", rev = "5efea1839aca9b45cc0ff11e322a1bdf1e3bba45" }
+intersect-view-host = { git = "https://github.com/mercurio-labs/intersect-views.git", rev = "5efea1839aca9b45cc0ff11e322a1bdf1e3bba45" }
 serde_json = "1"
 
 # The registry-based runtime crates must resolve to the same checked Model and

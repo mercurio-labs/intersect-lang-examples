@@ -3,5 +3,6 @@
   "name": "FMEA",
   "language": "FMEA",
   "description": "Edit risk ratings from the diagram and inspect the failure and action worksheets.",
-  "starter": "FMEA Pump"
+  "starter": "FMEA Pump",
+  "view": "structure"
 }

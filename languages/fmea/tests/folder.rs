@@ -39,5 +39,32 @@ fn the_starter_project_is_clean_and_has_its_views() -> Result {
         names,
         ["Action register", "Failure worksheet", "Failure analysis"]
     );
+    // The view a project opens with is one of them.
+    let manifest: Value = serde_json::from_str(&fs::read_to_string(folder.join("language.json"))?)?;
+    let opening = manifest["view"].as_str().ok_or("No opening view")?;
+    assert!(
+        catalog["views"]
+            .as_array()
+            .ok_or("No views")?
+            .iter()
+            .any(|view| view["key"] == opening)
+    );
+    // The starter's view files name nothing, so each view shows what the host
+    // says it starts with: the analysis as a graph, and every row as a table.
+    let mut shown = Vec::new();
+    for key in ["structure", "failures", "actions"] {
+        let scope = host.dispatch(json!({
+            "method": "views/start",
+            "params": {"revision": 1, "viewKey": key},
+        }))?;
+        let scene = host.dispatch(json!({
+            "method": "views/scene",
+            "params": {"revision": 1, "viewKey": key, "scope": scope},
+        }))?;
+        let scene = &scene["scene"];
+        let drawn = scene["nodes"].as_array().or(scene["grid"]["rows"].as_array());
+        shown.push(drawn.ok_or("Neither a graph nor a table")?.len());
+    }
+    assert_eq!(shown, [1, 2, 3]);
     Ok(())
 }

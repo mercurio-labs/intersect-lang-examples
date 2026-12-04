@@ -4,5 +4,6 @@
   "language": "Petri nets",
   "description": "Run a timed Petri net and step through its token markings.",
   "starter": "Petri Coffee Machine",
+  "tool": "Simulation",
   "extensions": ["petri", "json"]
 }

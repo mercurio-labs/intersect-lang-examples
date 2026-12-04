@@ -10,6 +10,8 @@ layout:
     languages/<id>/starter/        the files of its starter project
     languages/<id>/tool.js         its tool, when it has one: mount(place, context)
 
+The layout is defined in Intersect Views, docs/language-folder.md.
+
 Each folder is built from web/languages/<id>/: language.json and tool.js are
 copied, and build.json says where the starter's files are and which crate is
 the host. A tool may use files beside the languages folder in the same site.
@@ -53,7 +55,7 @@ def languages():
         for key in TEXT:
             if not isinstance(manifest.get(key), str) or not manifest[key].strip():
                 fail(f"{where}/language.json needs text for {key!r}")
-        unknown = set(manifest) - {"schema", "extensions", *TEXT}
+        unknown = set(manifest) - {"schema", "extensions", "view", "tool", *TEXT}
         if unknown:
             fail(f"{where}/language.json has unknown keys {sorted(unknown)}")
         if set(build) - {"host", "starter"}:
@@ -69,6 +71,14 @@ def languages():
             fail(f"{where}/language.json must leave extensions to its host")
         elif not (ROOT / host / "Cargo.toml").is_file():
             fail(f"{where}/build.json names a host with no Cargo.toml: {host}")
+        # The manifest names the tool, so a page knows of it before loading it.
+        for key in ("view", "tool"):
+            if key in manifest and not (isinstance(manifest[key], str) and manifest[key].strip()):
+                fail(f"{where}/language.json needs text for {key!r}, or none")
+        if ("tool" in manifest) != (folder / "tool.js").is_file():
+            fail(f"{where} must have both a tool.js and a name for it, or neither")
+        if "view" in manifest and host is None:
+            fail(f"{where}/language.json names a view, and has no host to draw it")
         starter = [ROOT / path for path in build.get("starter", [])]
         if not starter:
             fail(f"{where}/build.json lists no starter files")
