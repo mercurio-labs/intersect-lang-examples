@@ -1,0 +1,8 @@
+{
+  "starter": [
+    "web/examples/library/sources/library-project.rcore",
+    "web/examples/library/sources/library.xtext",
+    "web/examples/library/sources/catalog.library",
+    "web/examples/library/sources/loans.library"
+  ]
+}

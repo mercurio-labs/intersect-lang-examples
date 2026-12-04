@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "name": "Language authoring",
+  "language": "Rcore / Xtext",
+  "description": "Edit the Library metamodel and grammar, analyze examples, and query the checked model.",
+  "starter": "Library Language",
+  "extensions": ["library", "rcore", "xtext", "model"]
+}

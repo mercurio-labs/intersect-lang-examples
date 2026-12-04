@@ -11,6 +11,7 @@ The gallery pairs live demos with their language definitions, sample models, and
 - Follow resolved references between two files. [Catalog explorer](https://mercurio-labs.github.io/intersect-lang-examples/examples/catalog/)
 - Step through timed commands and replay state transitions. [Stopwatch simulator](https://mercurio-labs.github.io/intersect-lang-examples/examples/stopwatch/)
 - Execute an editable hierarchical state machine and watch its active states. [State machine language and local simulator](languages/state-machine/README.md)
+- Rate failure modes from a diagram and read the failure and action worksheets. [FMEA language](languages/fmea/README.md)
 - Read Modelica 3.7 source into a typed model, check it, and write it back from the command line. [Modelica toolkit](languages/modelica/README.md)
 
 The alpha.2 Toolkit builds from exact Model and Text source revisions. The
@@ -70,6 +71,8 @@ python -B tools/build_web.py
 node tools/check_web.mjs
 python -m http.server 8000 --directory dist
 ```
+
+The site build also assembles a folder for each language a Workbench can offer, under `dist/languages`. [Language folders](web/languages/README.md)
 
 Successful Browser examples workflow runs also provide a ready-to-serve `examples-site` artifact. [Browser examples workflow](.github/workflows/web.yml)
 
