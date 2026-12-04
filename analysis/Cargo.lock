@@ -3,12 +3,6 @@
 version = 4
 
 [[package]]
-name = "adler2"
-version = "2.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
-
-[[package]]
 name = "autocfg"
 version = "1.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -36,15 +30,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280"
 dependencies = [
  "libc",
-]
-
-[[package]]
-name = "crc32fast"
-version = "1.5.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2b929dd2a135771f40afabd1073f85eed59c800b7c61901e5c254270497dad64"
-dependencies = [
- "cfg-if",
 ]
 
 [[package]]
@@ -103,10 +88,9 @@ dependencies = [
 [[package]]
 name = "intersect-kerml"
 version = "0.1.0"
-source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=73afc6e021c00beb8442b78daad8d056e14a870c#73afc6e021c00beb8442b78daad8d056e14a870c"
+source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=b25bf04698c506505184258a40c585322ac5dbcf#b25bf04698c506505184258a40c585322ac5dbcf"
 dependencies = [
  "intersect-build-support",
- "intersect-kpar",
  "intersect-load",
  "intersect-model",
  "intersect-text",
@@ -119,7 +103,7 @@ dependencies = [
 [[package]]
 name = "intersect-kerml-eval"
 version = "0.1.0"
-source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=73afc6e021c00beb8442b78daad8d056e14a870c#73afc6e021c00beb8442b78daad8d056e14a870c"
+source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=b25bf04698c506505184258a40c585322ac5dbcf#b25bf04698c506505184258a40c585322ac5dbcf"
 dependencies = [
  "intersect-kerml",
  "intersect-model",
@@ -132,26 +116,13 @@ dependencies = [
 [[package]]
 name = "intersect-kerml-pack"
 version = "0.1.0"
-source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=73afc6e021c00beb8442b78daad8d056e14a870c#73afc6e021c00beb8442b78daad8d056e14a870c"
+source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=b25bf04698c506505184258a40c585322ac5dbcf#b25bf04698c506505184258a40c585322ac5dbcf"
 dependencies = [
  "intersect-kerml",
  "intersect-model",
  "intersect-text",
  "serde",
  "serde_json",
-]
-
-[[package]]
-name = "intersect-kpar"
-version = "0.1.0"
-source = "git+https://github.com/mercurio-labs/intersect-lang-kerml.git?rev=73afc6e021c00beb8442b78daad8d056e14a870c#73afc6e021c00beb8442b78daad8d056e14a870c"
-dependencies = [
- "crc32fast",
- "iri-string",
- "miniz_oxide",
- "semver",
- "serde_json",
- "sha2",
 ]
 
 [[package]]
@@ -238,15 +209,6 @@ name = "memchr"
 version = "2.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
-
-[[package]]
-name = "miniz_oxide"
-version = "0.8.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1fa76a2c86f704bdb222d66965fb3d63269ce38518b83cb0575fca855ebb6316"
-dependencies = [
- "adler2",
-]
 
 [[package]]
 name = "num-bigint"
