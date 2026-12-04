@@ -1,0 +1,46 @@
+{
+  "movedFrom": {
+    "repository": "https://github.com/mercurio-labs/intersect-views",
+    "revision": "a41cbe512bf13cb32dba974414619ce0b039ea4f",
+    "path": "languages/fmea",
+    "date": "2026-12-04",
+    "leftBehind": [
+      "languages/fmea/web (the standalone page and its browser test, built on the Views test harness)"
+    ]
+  },
+  "template": {
+    "repository": "local intersect-views",
+    "revision": "e2eb46602b3e668f61fbad4669a6f202fd07ae9c",
+    "paths": [
+      "harness/Cargo.toml",
+      "harness/src/lib.rs",
+      "harness/src/commands.rs",
+      "harness/language/harness.rcore",
+      "harness/language/harness.xtext",
+      "harness/language/bindings.rcore",
+      "harness/language/views.rcore",
+      "harness/views",
+      "harness/web"
+    ]
+  },
+  "adaptations": [
+    "Independent FMEA metamodel, grammar, validation, Rcore RPN formatter, rules and sample",
+    "Language-owned rating and action lexical patches using shared Text lexer/source_patch",
+    "Browser source adapter built on ViewSession/ViewCanvas with its own worker and buffers",
+    "Shared worker ABI transport extracted from the harness; generic client fixes preserve typed action inputs and initial form visibility"
+  ],
+  "runtimeDependencies": [
+    "intersect-view-host",
+    "intersect-views",
+    "intersect-model",
+    "intersect-text",
+    "serde_json"
+  ],
+  "pins": {
+    "model": "68d2f7e1a3f7d3793f587f20d85e7d1080335dd4",
+    "text": "1de53b6a4b7746b5323a2fb633ec72fab7ad913a",
+    "views": "a41cbe512bf13cb32dba974414619ce0b039ea4f"
+  },
+  "license": "MIT",
+  "domainReference": "https://asq.org/quality-resources/articles/failure-mode-and-effect-analysis-fmea?id=191be3dc32e1431a81bdd867614ab2f3"
+}

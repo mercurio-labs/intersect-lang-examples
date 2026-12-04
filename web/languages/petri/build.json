@@ -1,0 +1,6 @@
+{
+  "starter": [
+    "web/examples/petri/sources/coffee.petri",
+    "web/examples/petri/sources/two-coins.scenario.json"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "name": "Petri simulation",
+  "language": "Petri nets",
+  "description": "Run a timed Petri net and step through its token markings.",
+  "starter": "Petri Coffee Machine",
+  "extensions": ["petri", "json"]
+}

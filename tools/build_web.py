@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the gallery, Rust/WASM examples, and independent Toolkit.
+"""Build the gallery, Rust/WASM examples, independent Toolkit, and language folders.
 
 Requires Rust's wasm32-unknown-unknown target and wasm-pack 0.14.0.
 Toolkit requires its npm dependencies at build time. The output needs only a static HTTP server.
@@ -42,6 +42,8 @@ def main():
     shutil.copytree(ROOT / "web" / "examples", dist / "examples", dirs_exist_ok=True)
     shutil.copytree(ROOT / "toolkit" / "dist", dist / "toolkit", dirs_exist_ok=True)
     shutil.copytree(ROOT / "toolkit" / "licenses", dist / "toolkit" / "licenses", dirs_exist_ok=True)
+    # The language folders use the workers and the Toolkit beside them.
+    subprocess.run([sys.executable, "-B", str(ROOT / "tools/build_languages.py")], cwd=ROOT, check=True)
     shutil.copy2(ROOT / "LICENSE", dist / "LICENSE")
     (dist / "viewer").mkdir(exist_ok=True)
     for name in ("index.html", "viewer.css", "viewer.js"):

@@ -1,0 +1,10 @@
+{
+  "host": "languages/fmea",
+  "starter": [
+    "languages/fmea/models/pump.fmea",
+    "languages/fmea/models/structure.view.json",
+    "languages/fmea/models/failures.view.json",
+    "languages/fmea/models/actions.view.json",
+    "languages/fmea/views/fmea.notation.json"
+  ]
+}

@@ -1,0 +1,25 @@
+/* The trace replay of a simulation tool. The pane around it, and the look of
+   its headings, inputs and buttons, belong to the page that mounts the tool. */
+.trace-position {
+  flex: 1 1 120px;
+}
+
+.trace-observation {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 14px;
+  width: fit-content;
+}
+
+.trace-observation dt {
+  font-weight: 600;
+}
+
+.trace-observation dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.trace-events tr[aria-current] {
+  background: var(--selected, Highlight);
+}
