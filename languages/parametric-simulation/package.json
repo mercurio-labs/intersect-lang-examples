@@ -13,7 +13,7 @@
     "test:parity": "node tests/parity.mjs"
   },
   "dependencies": {
-    "@intersect/visualization": "git+https://github.com/mercurio-labs/intersect-views.git#5efea1839aca9b45cc0ff11e322a1bdf1e3bba45"
+    "@intersect/visualization": "git+https://github.com/mercurio-labs/intersect-views.git#d0dedc2d51c623bd05fc3176f6f2d3489b419506"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
